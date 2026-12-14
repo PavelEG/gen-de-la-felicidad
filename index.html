@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Gen de la Felicidad (SLC6A4) · ADN Interactivo</title>
+  <meta name="description" content="Explora de forma interactiva el gen de la felicidad (SLC6A4): doble hélice de ADN, mutaciones, transcripción, traducción en el ribosoma y serotonina en la neurona.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra de navegación pegajosa (móvil y escritorio) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-icon" aria-hidden="true">🧬</span>
+        <span class="brand-text">ADN Interactivo</span>
+      </a>
+      <nav class="nav-links" aria-label="Secciones principales">
+        <a href="#adn">1. ADN</a>
+        <a href="#celula">2. Célula</a>
+        <a href="#crispr">3. CRISPR</a>
+        <a href="#ciencia">4. ¿Qué hace?</a>
+        <a href="#quiz">5. Reto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">
+            <span class="dot-pulse"></span>
+            ¡Escaneaste el código de tu maqueta! · Cromosoma 17
+          </div>
+          <h1>Descubriste el <span class="gradient-text">"Gen de la Felicidad"</span></h1>
+          <p class="hero-lead">
+            La secuencia de ADN que armaste corresponde al gen <strong><em>SLC6A4</em></strong>.
+            Este gen guarda las instrucciones para construir una proteína clave que regula la
+            <strong>serotonina</strong>, uno de los mensajeros químicos de tu estado de ánimo.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#adn" class="btn btn-primary">Explorar la molécula de ADN</a>
+            <a href="#celula" class="btn btn-secondary">Ver viaje en la célula</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <span class="stat-label">Nombre del gen</span>
+              <span class="stat-value">SLC6A4</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Ubicación</span>
+              <span class="stat-value">Cromosoma 17q11.2</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Proteína</span>
+              <span class="stat-value">SERT (630 aa)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Animación decorativa de doble hélice de ADN">
+          <canvas id="heroHelixCanvas" width="360" height="360"></canvas>
+          <div class="hero-legend">
+            <span class="base-pill base-A">A Adenina</span>
+            <span class="base-pill base-T">T Timina</span>
+            <span class="base-pill base-C">C Citosina</span>
+            <span class="base-pill base-G">G Guanina</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: EXPLORADOR INTERACTIVO DE ADN -->
+    <section id="adn" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Paso 1 · Tu código genético</span>
+          <h2>Explora y modifica la molécula de ADN</h2>
+          <p>
+            Aquí tienes el inicio real del código del gen <strong><em>SLC6A4</em></strong> (30 bases = 10 codones).
+            <strong>Toca cualquier escalón</strong> para inspeccionar sus bases, prueba hacer una mutación o juega a emparejar la segunda cadena.
+          </p>
+        </div>
+
+        <!-- Selector de modo del laboratorio de ADN -->
+        <div class="mode-tabs" role="tablist" aria-label="Modos de interacción del ADN">
+          <button class="mode-tab active" data-mode="explore" role="tab" aria-selected="true">
+            🔍 Explorar y Mutar
+          </button>
+          <button class="mode-tab" data-mode="pair" role="tab" aria-selected="false">
+            🧩 Juego: Empareja el ADN
+          </button>
+        </div>
+
+        <div class="dna-workspace">
+          <!-- Panel visual de la doble hélice / escalera interactiva -->
+          <div class="dna-stage card">
+            <div class="dna-stage-header">
+              <div>
+                <span class="strand-label">5' → 3' Cadena codificante</span>
+                <span class="strand-divider">·</span>
+                <span class="strand-label">3' ← 5' Cadena molde</span>
+              </div>
+              <div class="dna-controls">
+                <button id="btnToggleHelix" class="btn-chip" type="button" title="Alternar vista entre hélice ondulada y escalera plana">
+                  🌀 Vista Hélice
+                </button>
+                <button id="btnResetDNA" class="btn-chip" type="button" title="Volver a la secuencia original de SLC6A4">
+                  ↺ Restaurar
+                </button>
+              </div>
+            </div>
+
+            <!-- Contenedor de la molécula interactiva -->
+            <div id="dnaLadderContainer" class="dna-ladder-scroll">
+              <div id="dnaLadder" class="dna-ladder helix-view" aria-label="Secuencia interactiva de pares de bases de ADN"></div>
+            </div>
+
+            <!-- Barra de progreso para el juego de emparejar -->
+            <div id="pairGameBar" class="pair-game-bar hidden">
+              <div class="pair-game-info">
+                <strong>Reto de Chargaff:</strong> Selecciona la base complementaria para el escalón resaltado
+                (<span id="pairScore">0</span>/<span id="pairTotal">12</span> completados)
+              </div>
+              <div class="pair-choices" id="pairChoices">
+                <button class="base-btn base-A" data-base="A" type="button">A</button>
+                <button class="base-btn base-T" data-base="T" type="button">T</button>
+                <button class="base-btn base-C" data-base="C" type="button">C</button>
+                <button class="base-btn base-G" data-base="G" type="button">G</button>
+              </div>
+              <div id="pairFeedback" class="pair-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Inspector lateral de la base / codón seleccionado -->
+          <aside class="dna-inspector card" aria-live="polite">
+            <div class="inspector-top">
+              <span class="inspector-badge" id="inspPosition">Base #1 · Codón 1</span>
+              <span class="mutation-pill hidden" id="inspMutationStatus">Original</span>
+            </div>
+
+            <div class="pair-spotlight">
+              <div class="spotlight-base" id="inspBaseTop">
+                <span class="letter">A</span>
+                <span class="name">Adenina</span>
+              </div>
+              <div class="spotlight-bonds" id="inspBonds">
+                <div class="bond-lines">
+                  <span></span><span></span>
+                </div>
+                <small>2 puentes de H</small>
+              </div>
+              <div class="spotlight-base" id="inspBaseBottom">
+                <span class="letter">T</span>
+                <span class="name">Timina</span>
+              </div>
+            </div>
+
+            <div class="codon-box">
+              <div class="codon-row">
+                <span class="codon-label">Codón ADN (5'→3')</span>
+                <code class="codon-code" id="inspCodonDNA">ATG</code>
+              </div>
+              <div class="codon-row">
+                <span class="codon-label">Codón ARNm</span>
+                <code class="codon-code rna" id="inspCodonRNA">AUG</code>
+              </div>
+              <div class="codon-row">
+                <span class="codon-label">Aminoácido</span>
+                <strong class="aa-result" id="inspAminoAcid">Metionina (Met · Inicio)</strong>
+              </div>
+            </div>
+
+            <!-- Laboratorio de mutación -->
+            <div id="mutationPanel" class="mutation-panel">
+              <h4>🧪 Prueba cambiar esta base (Mutación)</h4>
+              <p class="small-muted">
+                Cambia la letra superior y observa qué le pasa a la pareja complementaria y al aminoácido:
+              </p>
+              <div class="mutate-buttons" id="mutateButtons">
+                <button class="base-btn base-A" data-mutate="A" type="button">A</button>
+                <button class="base-btn base-T" data-mutate="T" type="button">T</button>
+                <button class="base-btn base-C" data-mutate="C" type="button">C</button>
+                <button class="base-btn base-G" data-mutate="G" type="button">G</button>
+              </div>
+              <div id="mutationExplain" class="mutation-explain">
+                Esta es la secuencia original del gen <em>SLC6A4</em>. El primer codón <code>ATG</code> siempre da la señal de <strong>¡Inicio!</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Tira de proteína resultante en tiempo real -->
+        <div class="protein-strip card">
+          <div class="protein-strip-header">
+            <h3>Cadena de aminoácidos (inicio de la proteína SERT)</h3>
+            <span class="small-muted">Cada 3 letras de ADN = 1 aminoácido</span>
+          </div>
+          <div id="aminoAcidChain" class="aa-chain" aria-label="Cadena de aminoácidos traducida"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: REPRESENTACIÓN CELULAR (TRANSCRIPCIÓN -> TRADUCCIÓN -> SINAPSIS) -->
+    <section id="celula" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Paso 2 · Del ADN a la acción</span>
+          <h2>Viaje dentro de la célula: así se fabrica la proteína</h2>
+          <p>
+            El ADN nunca sale del núcleo porque es demasiado valioso. Sigue los <strong>4 pasos</strong>
+            para ver cómo tu célula lee el gen <em>SLC6A4</em> y construye la proteína transportadora de serotonina.
+          </p>
+        </div>
+
+        <!-- Controles de etapa -->
+        <div class="cell-stepper" role="tablist" aria-label="Etapas del dogma central">
+          <button class="cell-step active" data-step="0" role="tab" aria-selected="true">
+            <span class="step-num">1</span>
+            <span class="step-title">Núcleo (ADN)</span>
+          </button>
+          <button class="cell-step" data-step="1" role="tab" aria-selected="false">
+            <span class="step-num">2</span>
+            <span class="step-title">Transcripción</span>
+          </button>
+          <button class="cell-step" data-step="2" role="tab" aria-selected="false">
+            <span class="step-num">3</span>
+            <span class="step-title">Traducción</span>
+          </button>
+          <button class="cell-step" data-step="3" role="tab" aria-selected="false">
+            <span class="step-num">4</span>
+            <span class="step-title">En la Neurona</span>
+          </button>
+        </div>
+
+        <div class="cell-grid">
+          <!-- Escenario visual interactivo de la célula -->
+          <div class="cell-canvas-card card">
+            <div class="cell-stage-toolbar">
+              <span id="cellLocationBadge" class="location-badge">📍 Interior del núcleo celular</span>
+              <div class="toolbar-btns">
+                <button id="btnCellPlay" class="btn-chip primary-chip" type="button">▶ Animar paso</button>
+                <button id="btnCellNext" class="btn-chip" type="button">Siguiente →</button>
+              </div>
+            </div>
+
+            <!-- Escena SVG interactiva controlada por JS -->
+            <div class="cell-svg-wrap">
+              <svg id="cellSvg" viewBox="0 0 680 400" role="img" aria-label="Diagrama animado de la célula desde transcripción hasta síntesis de proteína y sinapsis">
+                <defs>
+                  <radialGradient id="cytoGrad" cx="50%" cy="45%" r="60%">
+                    <stop offset="0%" stop-color="#f0f9ff" />
+                    <stop offset="100%" stop-color="#dbeafe" />
+                  </radialGradient>
+                  <radialGradient id="nucGrad" cx="45%" cy="40%" r="55%">
+                    <stop offset="0%" stop-color="#ede9fe" />
+                    <stop offset="100%" stop-color="#c4b5fd" />
+                  </radialGradient>
+                  <linearGradient id="membraneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0ea5e9" />
+                    <stop offset="100%" stop-color="#6366f1" />
+                  </linearGradient>
+                  <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+
+                <!-- Fondo célula (pasos 0, 1, 2) -->
+                <g id="sceneCellBase">
+                  <!-- Membrana plasmática -->
+                  <rect x="18" y="18" width="644" height="364" rx="48" fill="url(#cytoGrad)" stroke="#60a5fa" stroke-width="5" />
+                  <text x="530" y="48" class="svg-label-muted">CITOPLASMA</text>
+
+                  <!-- Núcleo celular -->
+                  <circle cx="195" cy="205" r="142" fill="url(#nucGrad)" stroke="#7c3aed" stroke-width="4" stroke-dasharray="22 8" />
+                  <text x="195" y="92" text-anchor="middle" class="svg-label-purple">NÚCLEO</text>
+                  <!-- Poro nuclear destacado -->
+                  <rect x="329" y="188" width="16" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5" />
+                  <text x="338" y="242" text-anchor="middle" class="svg-label-tiny">Poro</text>
+                </g>
+
+                <!-- PASO 0: ADN en el núcleo -->
+                <g id="sceneStep0">
+                  <!-- Cromosoma / hélice abriéndose -->
+                  <path d="M 92 175 Q 145 145 195 175 T 298 175" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" />
+                  <path d="M 92 235 Q 145 265 195 235 T 298 235" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" />
+                  <!-- Peldaños -->
+                  <g stroke="#64748b" stroke-width="3" stroke-linecap="round">
+                    <line x1="115" y1="167" x2="115" y2="243" />
+                    <line x1="145" y1="160" x2="145" y2="250" />
+                    <line x1="175" y1="168" x2="175" y2="242" />
+                    <line x1="205" y1="181" x2="205" y2="229" />
+                    <line x1="235" y1="188" x2="235" y2="222" />
+                    <line x1="265" y1="182" x2="265" y2="228" />
+                  </g>
+                  <!-- Etiqueta burbuja -->
+                  <rect x="115" y="268" width="160" height="34" rx="17" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+                  <text x="195" y="290" text-anchor="middle" class="svg-label-dark">Gen SLC6A4 (ADN)</text>
+
+                  <!-- Ribosoma esperando en el citoplasma -->
+                  <g transform="translate(495, 195)" opacity="0.55">
+                    <ellipse cx="0" cy="-14" rx="52" ry="30" fill="#10b981" />
+                    <ellipse cx="0" cy="20" rx="42" ry="20" fill="#059669" />
+                    <text x="0" y="62" text-anchor="middle" class="svg-label-tiny">Ribosoma esperando</text>
+                  </g>
+                </g>
+
+                <!-- PASO 1: Transcripción (ADN -> ARNm) -->
+                <g id="sceneStep1" class="svg-hidden">
+                  <!-- Burbuja de transcripción en el ADN -->
+                  <path d="M 85 185 C 125 185 140 140 195 140 C 250 140 265 185 305 185" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" />
+                  <path d="M 85 225 C 125 225 140 270 195 270 C 250 270 265 225 305 225" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+
+                  <!-- Hebra de ARNm saliendo hacia el poro -->
+                  <path id="mrnaGrowPath" d="M 241 205 Q 290 205 340 205 T 470 205" fill="none" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 6" />
+
+                  <!-- ARN Polimerasa -->
+                  <ellipse id="rnaPolBlob" cx="195" cy="205" rx="46" ry="34" fill="#fbbf24" fill-opacity="0.92" stroke="#d97706" stroke-width="3" />
+                  <text x="195" y="201" text-anchor="middle" class="svg-label-dark" font-size="11">ARN</text>
+                  <text x="195" y="216" text-anchor="middle" class="svg-label-dark" font-size="11">Polimerasa</text>
+
+                  <!-- Bases dinámicas copiándose -->
+                  <g id="transcriptionBasesGroup"></g>
+
+                  <!-- Aviso de Uracilo -->
+                  <rect x="390" y="96" width="242" height="58" rx="14" fill="#ffffff" stroke="#8b5cf6" stroke-width="2" />
+                  <text x="511" y="120" text-anchor="middle" class="svg-label-purple" font-size="13">¡Truco del ARNm!</text>
+                  <text x="511" y="140" text-anchor="middle" class="svg-label-dark" font-size="12">La Timina (T) se cambia por Uracilo (U)</text>
+                </g>
+
+                <!-- PASO 2: Traducción en el Ribosoma -->
+                <g id="sceneStep2" class="svg-hidden">
+                  <!-- ADN descansando en el núcleo -->
+                  <path d="M 110 205 Q 152 175 195 205 T 280 205" fill="none" stroke="#6366f1" stroke-width="4" opacity="0.45" />
+                  <path d="M 110 205 Q 152 235 195 205 T 280 205" fill="none" stroke="#ec4899" stroke-width="4" opacity="0.45" />
+
+                  <!-- Cinta de ARNm saliendo por el poro y entrando al ribosoma -->
+                  <line x1="295" y1="205" x2="625" y2="205" stroke="#8b5cf6" stroke-width="8" stroke-linecap="round" />
+
+                  <!-- Ribosoma activo -->
+                  <g id="ribosomeGroup" transform="translate(490, 205)">
+                    <ellipse cx="0" cy="-24" rx="74" ry="42" fill="#10b981" stroke="#047857" stroke-width="3" />
+                    <ellipse cx="0" cy="24" rx="60" ry="26" fill="#059669" stroke="#047857" stroke-width="3" />
+                    <text x="0" y="68" text-anchor="middle" class="svg-label-dark" font-size="13">Ribosoma (fábrica de proteínas)</text>
+                    <!-- Ventana del codón actual -->
+                    <rect x="-38" y="-13" width="76" height="26" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                    <text id="riboCodonText" x="0" y="5" text-anchor="middle" class="svg-mono-bold">AUG</text>
+                  </g>
+
+                  <!-- ARNt entrando desde arriba -->
+                  <g id="trnaGroup" transform="translate(490, 96)">
+                    <path d="M -22 20 L -22 0 Q -22 -14 0 -14 Q 22 -14 22 0 L 22 20" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+                    <circle id="trnaAaCircle" cx="0" cy="-24" r="17" fill="#ff5a5f" stroke="#ffffff" stroke-width="3" />
+                    <text id="trnaAaLabel" x="0" y="-19" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="12">Met</text>
+                    <text x="48" y="4" class="svg-label-tiny">ARNt</text>
+                  </g>
+
+                  <!-- Cadena de aminoácidos naciente -->
+                  <g id="nascentProteinGroup"></g>
+                </g>
+
+                <!-- PASO 3: Proteína SERT en la sinapsis neuronal -->
+                <g id="sceneStep3" class="svg-hidden">
+                  <!-- Fondo sinapsis -->
+                  <rect x="0" y="0" width="680" height="400" rx="28" fill="#0f172a" />
+
+                  <!-- Neurona presináptica (izquierda) -->
+                  <path d="M 0 60 L 230 60 C 300 60 325 130 325 200 C 325 270 300 340 230 340 L 0 340 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="4" />
+                  <text x="125" y="96" text-anchor="middle" fill="#7dd3fc" font-weight="700" font-size="14">NEURONA EMISORA</text>
+
+                  <!-- Neurona postsináptica (derecha) -->
+                  <path d="M 680 60 L 505 60 C 445 60 420 130 420 200 C 420 270 445 340 505 340 L 680 340 Z" fill="#1e293b" stroke="#a78bfa" stroke-width="4" />
+                  <text x="565" y="96" text-anchor="middle" fill="#c4b5fd" font-weight="700" font-size="14">NEURONA RECEPTORA</text>
+
+                  <!-- Espacio sináptico -->
+                  <text x="372" y="42" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">ESPACIO SINÁPTICO</text>
+
+                  <!-- Proteínas SERT (codificadas por SLC6A4) en la membrana presináptica -->
+                  <g class="sert-pump" transform="translate(316, 130)">
+                    <rect x="-16" y="-22" width="32" height="44" rx="12" fill="#10b981" stroke="#ecfdf5" stroke-width="2.5" filter="url(#softGlow)" />
+                    <path d="M 10 0 L -8 0 M -2 -6 L -8 0 L -2 6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                  <g class="sert-pump" transform="translate(316, 270)">
+                    <rect x="-16" y="-22" width="32" height="44" rx="12" fill="#10b981" stroke="#ecfdf5" stroke-width="2.5" filter="url(#softGlow)" />
+                    <path d="M 10 0 L -8 0 M -2 -6 L -8 0 L -2 6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Etiqueta SERT -->
+                  <rect x="135" y="114" width="144" height="34" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+                  <text x="207" y="135" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="700">Proteína SERT</text>
+
+                  <!-- Receptores en la neurona derecha -->
+                  <path d="M 416 140 C 430 140 430 165 416 165" fill="none" stroke="#c084fc" stroke-width="6" stroke-linecap="round" />
+                  <path d="M 416 200 C 430 200 430 225 416 225" fill="none" stroke="#c084fc" stroke-width="6" stroke-linecap="round" />
+                  <path d="M 416 260 C 430 260 430 285 416 285" fill="none" stroke="#c084fc" stroke-width="6" stroke-linecap="round" />
+                  <text x="530" y="215" text-anchor="middle" fill="#e9d5ff" font-size="12">Receptores de</text>
+                  <text x="530" y="232" text-anchor="middle" fill="#e9d5ff" font-size="12">serotonina</text>
+
+                  <!-- Moléculas de serotonina animadas -->
+                  <g id="serotoninParticles"></g>
+
+                  <!-- Leyenda inferior -->
+                  <circle cx="240" cy="368" r="7" fill="#fbbf24" />
+                  <text x="255" y="373" fill="#fde68a" font-size="13" font-weight="600">Moléculas de Serotonina (5-HT)</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Consola viva del proceso molecular -->
+            <div id="cellLiveFeed" class="cell-live-feed">
+              <div class="live-feed-label">Lectura en tiempo real:</div>
+              <div id="cellLiveSequence" class="live-feed-seq">
+                ADN listo en el núcleo · Presiona <strong>"Animar paso"</strong> para verlo en acción.
+              </div>
+            </div>
+          </div>
+
+          <!-- Explicación de la etapa actual -->
+          <aside class="cell-info card">
+            <span class="step-pill" id="cellStepPill">Etapa 1 de 4</span>
+            <h3 id="cellStepTitle">1. El ADN se guarda en el núcleo</h3>
+            <p id="cellStepText">
+              Dentro del núcleo de cada célula están tus cromosomas. En el cromosoma 17 vive el gen <em>SLC6A4</em>.
+              Como el ADN es el "manual original", la célula no lo saca del núcleo: primero lo abre suavemente como un cierre para copiar solo el fragmento que necesita.
+            </p>
+
+            <div class="analogy-box">
+              <div class="analogy-title">💡 Piénsalo como una receta de cocina</div>
+              <p id="cellAnalogy">
+                El núcleo es la biblioteca donde está el libro original de recetas (el ADN). No te dejan llevarte el libro entero a la cocina.
+              </p>
+            </div>
+
+            <!-- Control extra visible solo en el Paso 4 (Sinapsis) -->
+            <div id="synapseControl" class="synapse-control hidden">
+              <label for="sertActivitySlider">
+                <strong>Actividad del transportador SERT:</strong>
+                <span id="sertLevelText">Equilibrada</span>
+              </label>
+              <input type="range" id="sertActivitySlider" min="1" max="3" value="2" step="1">
+              <div class="slider-labels">
+                <span>Baja recaptura</span>
+                <span>Normal</span>
+                <span>Alta recaptura</span>
+              </div>
+              <p id="sertEffectDesc" class="small-muted">
+                La proteína SERT recicla la serotonina a un ritmo balanceado para que la señal entre neuronas dure justo lo necesario.
+              </p>
+            </div>
+
+            <div class="key-terms">
+              <h4>Palabras clave de esta etapa</h4>
+              <ul id="cellKeywords">
+                <li><strong>Núcleo:</strong> centro de control donde se protege el ADN.</li>
+                <li><strong>Gen:</strong> segmento de ADN con instrucciones para una proteína.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: EDICIÓN GENÉTICA CON CRISPR/Cas9 -->
+    <section id="crispr" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Paso 3 · Tijeras moleculares</span>
+          <h2>Edición genética con CRISPR/Cas9</h2>
+          <p>
+            ¿Qué pasa si usamos las "tijeras moleculares" <strong>CRISPR/Cas9</strong> para cortar el gen <em>SLC6A4</em>?
+            Observa cómo la proteína <strong>Cas9</strong> corta ambas cadenas del ADN y cómo la célula, al intentar repararlo de emergencia, introduce <strong>mutaciones aleatorias</strong> que alteran la proteína canónica.
+          </p>
+        </div>
+
+        <div class="crispr-grid">
+          <!-- Escenario animado CRISPR/Cas9 -->
+          <div class="crispr-stage card">
+            <div class="crispr-toolbar">
+              <span id="crisprStatusBadge" class="crispr-badge ready">🧬 Gen SLC6A4 intacto (canónico)</span>
+              <div class="toolbar-btns">
+                <button id="btnCrisprCut" class="btn btn-primary btn-sm" type="button">✂️ Cortar con CRISPR/Cas9</button>
+                <button id="btnCrisprReset" class="btn-chip" type="button">↺ Restaurar</button>
+              </div>
+            </div>
+
+            <!-- Indicador de fases de la animación -->
+            <div class="crispr-phases" aria-label="Fases de edición CRISPR">
+              <span class="c-phase active" data-cphase="0">1. ADN intacto</span>
+              <span class="c-phase" data-cphase="1">2. Cas9 + ARN guía</span>
+              <span class="c-phase" data-cphase="2">3. Corte doble (DSB)</span>
+              <span class="c-phase" data-cphase="3">4. Reparación NHEJ</span>
+            </div>
+
+            <!-- Escena SVG animada de CRISPR/Cas9 -->
+            <div class="crispr-svg-wrap">
+              <svg id="crisprSvg" viewBox="0 0 680 310" role="img" aria-label="Animación de CRISPR/Cas9 cortando el ADN del gen SLC6A4 y reparación con mutaciones aleatorias">
+                <defs>
+                  <linearGradient id="cas9Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#6366f1" />
+                  </linearGradient>
+                  <linearGradient id="cutFlashGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fef08a" />
+                    <stop offset="50%" stop-color="#f97316" />
+                    <stop offset="100%" stop-color="#ef4444" />
+                  </linearGradient>
+                  <filter id="crisprGlow" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+
+                <!-- Fondo oscuro estilo microscopía de fluorescencia -->
+                <rect x="0" y="0" width="680" height="310" rx="20" fill="#0f172a" />
+
+                <!-- Etiquetas de orientación -->
+                <text x="24" y="34" fill="#94a3b8" font-size="11" font-weight="700">GEN SLC6A4 · REGIÓN DIANA</text>
+                <text x="656" y="34" text-anchor="end" fill="#fbbf24" font-size="11" font-weight="700">Sitio PAM (GGG en cadena molde)</text>
+
+                <!-- Complejo Cas9 + sgRNA (se mueve y se acopla al sitio de corte) -->
+                <g id="cas9Complex" transform="translate(80, -90)" opacity="0">
+                  <!-- Cuerpo de la enzima Cas9 -->
+                  <path d="M -88 -12 C -96 -62 -40 -78 12 -74 C 66 -70 98 -42 94 12 C 90 62 46 82 -14 78 C -66 74 -82 42 -88 -12 Z"
+                        fill="url(#cas9Grad)" fill-opacity="0.32" stroke="#38bdf8" stroke-width="3" />
+                  <!-- ARN guía (sgRNA) con horquilla -->
+                  <path d="M -64 -2 C -40 -2 -20 -2 18 -2 C 34 -2 42 -26 56 -26 C 72 -26 72 -48 54 -48 C 36 -48 34 -24 22 -24"
+                        fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round" />
+                  <text x="0" y="-50" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="800">Enzima Cas9</text>
+                  <text x="-20" y="-12" text-anchor="middle" fill="#fbcfe8" font-size="11" font-weight="700">ARN guía (sgRNA)</text>
+                  <!-- Ícono de tijeras moleculares (sitios HNH / RuvC) -->
+                  <text id="cas9ScissorsIcon" x="18" y="42" text-anchor="middle" font-size="22" opacity="0">✂️</text>
+                </g>
+
+                <!-- Mitad izquierda de la doble hélice -->
+                <g id="crisprDnaLeft"></g>
+
+                <!-- Mitad derecha de la doble hélice (se separa al cortarse) -->
+                <g id="crisprDnaRight"></g>
+
+                <!-- Destello vertical de corte doble (DSB) -->
+                <g id="crisprCutFlash" opacity="0">
+                  <line x1="340" y1="82" x2="340" y2="236" stroke="url(#cutFlashGrad)" stroke-width="6" stroke-dasharray="10 6" filter="url(#crisprGlow)" />
+                  <circle cx="340" cy="128" r="10" fill="#fef08a" filter="url(#crisprGlow)" />
+                  <circle cx="340" cy="192" r="10" fill="#fef08a" filter="url(#crisprGlow)" />
+                  <rect x="262" y="246" width="156" height="28" rx="14" fill="#7f1d1d" stroke="#ef4444" stroke-width="2" />
+                  <text x="340" y="264" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="800">⚡ ¡CORTE DOBLE (DSB)!</text>
+                </g>
+
+                <!-- Complejo de reparación de emergencia NHEJ -->
+                <g id="crisprRepairGlow" opacity="0">
+                  <ellipse cx="340" cy="160" rx="52" ry="56" fill="#f59e0b" fill-opacity="0.22" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4" />
+                  <rect x="218" y="246" width="244" height="28" rx="14" fill="#78350f" stroke="#f59e0b" stroke-width="2" />
+                  <text id="crisprRepairSvgLabel" x="340" y="264" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="800">🔧 Reparación NHEJ en curso...</text>
+                </g>
+
+                <!-- Leyenda inferior -->
+                <text id="crisprBottomCaption" x="340" y="294" text-anchor="middle" fill="#cbd5e1" font-size="12">
+                  Presiona "✂️ Cortar con CRISPR/Cas9" para guiar a Cas9 hacia el gen SLC6A4.
+                </text>
+              </svg>
+            </div>
+
+            <!-- Comparación de secuencia ADN antes vs después de la reparación -->
+            <div class="crispr-seq-compare">
+              <div class="seq-line">
+                <span class="seq-tag">ADN original</span>
+                <code id="crisprSeqOrig" class="seq-mono">ATG GAG ACG ACG CCC TTG AAC TCC CAG AAG</code>
+              </div>
+              <div class="seq-line">
+                <span class="seq-tag mutated-tag">ADN editado</span>
+                <code id="crisprSeqEdited" class="seq-mono">ATG GAG ACG ACG CCC TTG AAC TCC CAG AAG</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel derecho: Impacto en la proteína canónica SERT -->
+          <aside class="crispr-impact card" aria-live="polite">
+            <span class="step-pill" id="crisprEventTag">Estado inicial</span>
+            <h3 id="crisprEventTitle">Proteína SERT canónica (funcional)</h3>
+            <p id="crisprEventDesc" class="small-muted">
+              Antes del corte, las instrucciones de <em>SLC6A4</em> están completas y en el marco de lectura correcto. La célula fabrica la proteína canónica <strong>SERT</strong> que recicla serotonina en equilibrio.
+            </p>
+
+            <!-- Comparador visual de la proteína -->
+            <div class="protein-compare-cards">
+              <div class="protein-state-box canonical">
+                <div class="pstate-header">
+                  <strong>✅ Proteína Canónica (SERT)</strong>
+                  <span class="pstate-badge ok">Funcional</span>
+                </div>
+                <div class="pstate-visual">
+                  <svg viewBox="0 0 180 62" class="mini-protein-svg" aria-hidden="true">
+                    <rect x="6" y="22" width="168" height="18" rx="6" fill="#cbd5e1" opacity="0.55" />
+                    <path d="M 55 8 C 66 8 66 54 78 54 C 90 54 90 8 102 8 C 114 8 114 54 126 54" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round" />
+                    <circle cx="90" cy="31" r="6" fill="#fbbf24" />
+                  </svg>
+                </div>
+                <div id="crisprCanonicalAA" class="mini-aa-seq">Met-Glu-Thr-Thr-Pro-Leu-Asn-Ser-Gln-Lys</div>
+              </div>
+
+              <div class="protein-state-box edited" id="crisprEditedProteinBox">
+                <div class="pstate-header">
+                  <strong id="crisprEditedProteinHeading">🧬 Resultado tras CRISPR</strong>
+                  <span id="crisprEditedStatus" class="pstate-badge neutral">Sin cortes aún</span>
+                </div>
+                <div class="pstate-visual" id="crisprEditedVisual">
+                  <svg viewBox="0 0 180 62" class="mini-protein-svg" aria-hidden="true">
+                    <rect x="6" y="22" width="168" height="18" rx="6" fill="#cbd5e1" opacity="0.55" />
+                    <path d="M 55 8 C 66 8 66 54 78 54 C 90 54 90 8 102 8 C 114 8 114 54 126 54" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round" />
+                    <circle cx="90" cy="31" r="6" fill="#fbbf24" />
+                  </svg>
+                </div>
+                <div id="crisprEditedAA" class="mini-aa-seq">Met-Glu-Thr-Thr-Pro-Leu-Asn-Ser-Gln-Lys</div>
+              </div>
+            </div>
+
+            <div class="crispr-function-box" id="crisprFunctionBox">
+              <h4>🔬 ¿Para qué hacen esto los científicos?</h4>
+              <p id="crisprFunctionText">
+                En el laboratorio, "apagar" un gen con CRISPR/Cas9 (<em>knockout</em>) permite descubrir exactamente su función: si al alterar <em>SLC6A4</em> la proteína SERT deja de reciclar serotonina, confirmamos su papel en la comunicación neuronal.
+              </p>
+            </div>
+
+            <button id="btnCrisprRetryRandom" class="btn btn-secondary btn-full hidden" type="button">
+              🎲 Probar otra reparación aleatoria (NHEJ)
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CIENCIA SIN MITOS -->
+    <section id="ciencia" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Paso 4 · Ciencia real</span>
+          <h2>¿Qué hace realmente el "Gen de la Felicidad"?</h2>
+          <p>
+            En divulgación a veces le llamamos así para despertar curiosidad, pero la biología detrás de <em>SLC6A4</em> es todavía más fascinante.
+          </p>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card card">
+            <div class="info-icon">⚡</div>
+            <h3>No fabrica felicidad, regula serotonina</h3>
+            <p>
+              El gen <em>SLC6A4</em> fabrica la proteína <strong>SERT</strong>, una especie de "puerta recicladora" en las neuronas.
+              Cuando una neurona libera <strong>serotonina</strong> para enviar un mensaje, SERT la recoge después para reutilizarla y mantener el equilibrio.
+            </p>
+          </article>
+
+          <article class="info-card card">
+            <div class="info-icon">🧠</div>
+            <h3>¿Para qué sirve la serotonina?</h3>
+            <p>
+              La serotonina es un neurotransmisor que participa en la regulación del <strong>estado de ánimo, el sueño, el apetito, la memoria y la respuesta al estrés</strong>.
+              ¡Dato curioso: alrededor del 90% de la serotonina del cuerpo se produce en el intestino!
+            </p>
+          </article>
+
+          <article class="info-card card">
+            <div class="info-icon">🌱</div>
+            <h3>Rompiendo el mito</h3>
+            <p>
+              <strong>¡No existe un solo gen que te haga feliz o triste!</strong> Todos tenemos el gen <em>SLC6A4</em> (con pequeñas variantes naturales en su región reguladora).
+              Tu bienestar depende de la combinación de muchos genes <strong>junto con tu ambiente</strong>: dormir bien, moverte, convivir y aprender.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: RETO QUIZ -->
+    <section id="quiz" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Paso 5 · Pon a prueba lo que descubriste</span>
+          <h2>Reto: Descifrador/a de ADN</h2>
+          <p>Responde estas 5 preguntas rápidas para ganar tu insignia digital del taller.</p>
+        </div>
+
+        <div class="quiz-box card" id="quizContainer">
+          <div class="quiz-progress-wrap">
+            <div class="quiz-progress-bar">
+              <div id="quizProgressFill" class="quiz-progress-fill" style="width: 25%"></div>
+            </div>
+            <span id="quizCounter" class="small-muted">Pregunta 1 de 4</span>
+          </div>
+
+          <h3 id="quizQuestion" class="quiz-question">Cargando pregunta...</h3>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" class="quiz-feedback hidden"></div>
+
+          <div class="quiz-footer">
+            <button id="btnQuizNext" class="btn btn-primary hidden" type="button">Siguiente pregunta →</button>
+          </div>
+        </div>
+
+        <!-- Tarjeta de insignia final -->
+        <div id="quizResult" class="quiz-result card hidden">
+          <div class="trophy-emoji" id="resultEmoji">🏆</div>
+          <h3 id="resultTitle">¡Genetista en acción!</h3>
+          <p id="resultScoreText"></p>
+          <p id="resultMessage" class="small-muted"></p>
+          <button id="btnQuizRestart" class="btn btn-secondary" type="button">Volver a intentar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA + HERRAMIENTAS PARA EL DIVULGADOR / TALLER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Actividad de Divulgación Científica · Gen <em>SLC6A4</em></strong>
+        <p class="small-muted">
+          Secuencia de referencia: inicio de la región codificante humana de <em>SLC6A4</em> (RefSeq NM_001045 / UniProt P31645).
+        </p>
+      </div>
+      <button id="btnOpenWorkshopTools" class="btn-chip" type="button">
+        ⚙️ Modo Divulgador (QR y Secuencia)
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal de herramientas para el taller / divulgador -->
+  <div id="workshopModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="workshopModalTitle">
+    <div class="modal-card card">
+      <div class="modal-header">
+        <h3 id="workshopModalTitle">⚙️ Herramientas para tu taller</h3>
+        <button id="btnCloseModal" class="btn-icon-close" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="small-muted">
+          ¿Tu maqueta física de ADN usa una secuencia específica distinta? Puedes escribirla aquí para generar un enlace directo
+          (usando <code>?seq=...</code>) y mostrar esta página con esa secuencia exacta.
+        </p>
+        <label class="form-label" for="customSeqInput">Secuencia 5'→3' (solo letras A, T, C, G · múltiplos de 3):</label>
+        <div class="input-row">
+          <input id="customSeqInput" type="text" value="ATGGAGACGACGCCCTTGAACTCCCAGAAG" maxlength="60" spellcheck="false">
+          <button id="btnApplySeq" class="btn btn-primary" type="button">Aplicar</button>
+        </div>
+        <div id="customSeqMsg" class="small-muted" style="margin-top:6px;"></div>
+
+        <hr class="divider">
+
+        <h4>📱 Código QR para imprimir en la actividad</h4>
+        <p class="small-muted">
+          Cuando publiques esta página en GitHub Pages, pega aquí su URL pública (o usa la dirección actual) para crear el enlace del QR:
+        </p>
+        <label class="form-label" for="qrUrlInput">URL de tu página:</label>
+        <input id="qrUrlInput" type="url" placeholder="https://tu-usuario.github.io/gen-felicidad/">
+        <div class="qr-preview-box">
+          <img id="qrPreviewImg" alt="Vista previa del código QR" width="180" height="180">
+          <div>
+            <p class="small-muted">Escanea para probar o haz clic derecho en la imagen para guardarla.</p>
+            <button id="btnUpdateQR" class="btn btn-secondary" type="button">Actualizar QR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
